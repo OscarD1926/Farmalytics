@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Linq;
-using Microsoft.EntityFrameworkCore;  // 🔹 Necesario para usar Include
+using Microsoft.EntityFrameworkCore; 
 using Farmalytics.Data;
 using Farmalytics.Models;
 
