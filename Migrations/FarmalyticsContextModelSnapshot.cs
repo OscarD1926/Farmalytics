@@ -159,15 +159,23 @@ namespace Farmalytics.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("VentaId"));
 
+                    b.Property<int>("Cantidad")
+                        .HasColumnType("int");
+
                     b.Property<int>("ClienteId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("MedicamentoId")
+                        .HasColumnType("int");
+
                     b.HasKey("VentaId");
 
                     b.HasIndex("ClienteId");
+
+                    b.HasIndex("MedicamentoId");
 
                     b.ToTable("Ventas");
                 });
@@ -221,7 +229,15 @@ namespace Farmalytics.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Farmalytics.Models.Medicamento", "Medicamento")
+                        .WithMany()
+                        .HasForeignKey("MedicamentoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Cliente");
+
+                    b.Navigation("Medicamento");
                 });
 
             modelBuilder.Entity("Farmalytics.Models.Cliente", b =>
